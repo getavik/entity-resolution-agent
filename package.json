@@ -1,0 +1,43 @@
+{
+  "name": "entity-resolution-agent",
+  "version": "1.0.0",
+  "description": "LLM-Powered Deduplication for Finance & Banking",
+  "main": "app/main.py",
+  "scripts": {
+    "start": "streamlit run app/main.py",
+    "dev": "streamlit run app/main.py --server.port=8501 --server.address=0.0.0.0",
+    "test": "pytest tests/ -v",
+    "lint": "ruff check app/",
+    "typecheck": "mypy app/",
+    "format": "ruff format app/",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:logs": "docker-compose logs -f",
+    "sample:generate": "python -c \"from app.agent import EntityResolutionAgent; agent = EntityResolutionAgent(); agent.generate_sample_banking_data(100).to_csv('data/sample_banking_data.csv', index=False)\""
+  },
+  "keywords": [
+    "entity-resolution",
+    "deduplication",
+    "banking",
+    "finance",
+    "kyc",
+    "fuzzy-matching",
+    "ollama",
+    "streamlit",
+    "rapidfuzz"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "dependencies": [
+    "streamlit>=1.28.0",
+    "pandas>=2.0.0",
+    "rapidfuzz>=3.2.0",
+    "langchain>=0.1.0",
+    "langchain-ollama>=0.1.0",
+    "sqlalchemy>=2.0.0"
+  ],
+  "devDependencies": {
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0"
+  }
+}

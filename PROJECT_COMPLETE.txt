@@ -1,0 +1,84 @@
+"""
+ENTITY RESOLUTION AGENT SaaS
+Complete project for banking customer deduplication
+
+Project Location: B:\AI R&D\Projects\entity-resolution-agent
+
+FILES CREATED:
+===============
+Root directory:
+1. AGENTS.md          - Instructions file (you requested!)
+2. README.md          - Project documentation
+3. requirements.txt    - Python dependencies
+4. docker-compose.yml  - Docker setup
+5. docker-compose.yml  - Docker for local development
+6. .env.example        - Environment variables template
+7. .gitignore          - Git ignore patterns
+8. package.json        - NodeJS package info
+9. PROJECT_STRUCTURE.txt
+10. PROJECT_STRUCTURE.txt
+11. data/sample_banking_data.csv (11 sample customers)
+
+App directory:
+1. main.py            - Simplified Streamlit UI
+2. tools.py           - Entity resolution logic 
+3. agent.py           - Agent class (if not using tools.py)
+4. run_app.bat        - Windows batch file to launch Streamlit
+
+HOW TO RUN:
+============
+1. Navigate to app folder:
+   cd B:\AI R&D\Projects\entity-resolution-agent\app
+   
+2. Run Streamlit:
+   - Double-click: run_app.bat
+   - OR start PowerShell and run:
+     cd "B:\AI R&D\Projects\entity-resolution-agent\app"
+     streamlit.exe run main.py --server.port=8588 --server.headless=false
+   
+3. Open browser to http://localhost:8588
+
+4. Click "Load Sample Data" to see 11 banking records
+   
+5. Click "Process Deduplication" to find duplicates
+
+FEATURES:
+=========
+- Fuzzy matching with SSN, Name, Email, Phone
+- Threshold slider (0.5 - 0.95)
+- Duplicate analysis before merging
+- Download cleaned CSV
+- Display duplicate matches with reasoning
+
+TROUBLESHOOTING:
+================
+Issue: "Error: source code string cannot contain null bytes"
+Solution: Python files got corrupted. Recreate:
+  cd "B:\AI R&D\Projects\entity-resolution-agent\app"
+  Get-Content "tools.py" -Total | Select-Object -First 10
+  (Check file is intact, not corrupted)
+  
+Issue: "Duplicate removed 8, no display"
+Solution: Check main.py uses tools.py
+  grep -n "from tools import" main.py
+  If not found, add: from tools import EntityResolutionAgent
+
+Issue: "module not found"
+Solution: Run pip install -r requirements.txt first
+
+SAMPLE DATA:
+============  
+The sample dataset (11 customers) includes intentional duplicates:
+- name, ssn, email, phone, address variations
+- Jonathan Smith / Jonh Smith / John Smith (3 variations)
+- Similar email patterns across different domains
+
+The matching algorithm will detect:
+✓ SSN matches (exact)
+✓ Email domain matches + local part fuzzy
+✓ Name similarity (fuzz.WRatio > 60%)
+✓ Phone number format normalization
+✓ Address token-sort similarity
+
+MAY 14, 2026
+"""

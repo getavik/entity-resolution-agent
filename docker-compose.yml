@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # The Ollama service running the local Qwen model
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_backend
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Startup script to ensure the model is pulled automatically
+    entrypoint: >
+      /bin/sh -c "
+      ollama serve &
+      sleep 10 &&
+      ollama pull qwen3.5:9b &&
+      wait
+      "
+    # Configured for qwen3.5:9b (faster, more capable than 0.5b)
+    environment:
+      - OLLAMA_MODEL=qwen3.5:9b
+
+  # The Streamlit SaaS Application
+  streamlit_app:
+    build: .
+    container_name: agentic_data_saas
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./app:/app
+      - ./logs:/app/logs
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen:0.5b
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:
